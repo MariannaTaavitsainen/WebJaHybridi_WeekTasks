@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { Text, View } from 'react-native';
+import { FlatList, Text, View } from 'react-native';
 
 import AddTask from './components/AddTask';
-import TaskList from './components/TaskList';
 import { Task } from './types/Task';
 import styles from './styles';
 
@@ -48,9 +47,17 @@ const toggleTaskDone = async (taskId: string) => {
       <Text style={styles.title}>To Do List</Text>
       <AddTask onAddTask={addTask} />
 
-      <TaskList 
-        tasks={tasks} 
-        onToggle={toggleTaskDone} 
+      <FlatList style={styles.list}
+        data={tasks}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <Text 
+          onPress={() => toggleTaskDone(item.id)}
+          style={item.done ? styles.taskDone : styles.taskName}
+          >
+          {item.title}
+          </Text>
+        )}
       />
 
       <StatusBar style="auto" />

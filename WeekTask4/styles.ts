@@ -22,7 +22,10 @@ const styles = StyleSheet.create({
     color: 'gray',
     fontSize: 18,
     padding: 10,
-  }
+  },
+    list: {
+      marginBottom: 40,
+    }
 });
 
 export default styles;
